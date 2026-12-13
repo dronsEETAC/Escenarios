@@ -193,13 +193,13 @@ Veamos ahora el rol de diferentes protocolos de comunicación.
 <br>
 <br>   
 
-6. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.
+5. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.
 
 <br>
 <br>  
   <img width="600" height="350" alt="HTTP_MQTT_3" src="https://github.com/user-attachments/assets/281583de-dee5-4bc0-bad9-74847981edac" />
 
-8. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
+6. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
 
 <br>
 <br>
@@ -231,8 +231,8 @@ En el caso particular de la transmisión de vídeo un protocolo más adecuado es
    
     <img width="600" height="350" alt="webRTC_2" src="https://github.com/user-attachments/assets/d5e80fb2-f2b4-42a2-9612-4007b6062a06" />
    
-7. En algunas ocasiones la información que contiene la oferta y la aceptación no es suficiente para establecer el flujo de emisor a receptor. En esos caso es necesario el apoyo de un servidor STUN que proporciona a emisor y receptor información sobre cómo pueden ser accedidos desde internet (a través de qué IP pública).
-8.  Esa información, que se denominan candidatos (puede haber varios caminos de acceso para cada dispositivo), se incluye en ofertas y aceptaciones. Permite, ahora sí, establecer el flujo UDP entre emisor y receptor.
+6. En algunas ocasiones la información que contiene la oferta y la aceptación no es suficiente para establecer el flujo de emisor a receptor. En esos caso es necesario el apoyo de un servidor STUN que proporciona a emisor y receptor información sobre cómo pueden ser accedidos desde internet (a través de qué IP pública).
+7.  Esa información, que se denominan candidatos (puede haber varios caminos de acceso para cada dispositivo), se incluye en ofertas y aceptaciones. Permite, ahora sí, establecer el flujo UDP entre emisor y receptor.
 <br>
 <br>  
 
