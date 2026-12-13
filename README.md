@@ -19,7 +19,7 @@ Para cada escenario, además de una breve descripción, se aporta un esquema gr�
 
 <img width="600" height="350" alt="simbolos" src="https://github.com/user-attachments/assets/2e389e7b-4bd1-4186-98ec-9e703ef060f0" />    
 
-
+  
 ## Escenario local en producción     
 
 Las características de este escenario son:
