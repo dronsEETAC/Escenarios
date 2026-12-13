@@ -181,23 +181,25 @@ Veamos ahora el rol de diferentes protocolos de comunicación.
 
 <img width="600" height="350" alt="HTTP_MQTT_1" src="https://github.com/user-attachments/assets/5f05d731-1a0f-4f5e-872f-1e04e7f0e99e" />     
 
-<br>
-<br>  
- 
-
 1. El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
 2. Cuando pulsa botones se generan peticiones POST que pueden llevar información (por ejemplo, la altura del despegue).
 3. Las peticiones las recibe el servidor web, que las envía al Autopilot service por MQTT, que usa el mecanismo de publicación-subscripción.
 4. MQTT requiere de la intermediación de un bróker, que gestiona las suscripciones y las publicaciones. Existen brokers públicos y gratuitos.
 
+<br>
+<br>  
+
    <img width="600" height="350" alt="HTTP_MQTT_2" src="https://github.com/user-attachments/assets/b97e7f97-a488-44d9-ac9a-b7cd704ea49e" />
 <br>
 <br>   
 
-5. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.   
+6. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.
+
+<br>
+<br>  
   <img width="600" height="350" alt="HTTP_MQTT_3" src="https://github.com/user-attachments/assets/281583de-dee5-4bc0-bad9-74847981edac" />
 
-6. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
+8. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
 
 <br>
 <br>
@@ -224,11 +226,15 @@ En el caso particular de la transmisión de vídeo un protocolo más adecuado es
 3. La oferta y la aceptación contiene información sobre la localización de emisor y receptor en internet, de manera que con esa información es posible organizar ya el flujo UDP directo de uno a otro.
 4. En otros escenarios en los que no hay servidor web sería necesario un servidor de señalización que haría simplemente de puente para reencaminar los mensajes de un lado al otro.
 5. En el caso particular en el que emisor y receptor pertenecen a la misma LAN no es necesario el servidor de señalización porque cada uno es accesible directamente por el otro dentro de esa LAN y puede crearse un websocket que los comunique directamente para el intercambio de ofertas y aceptaciones.
+<br>
+<br>  
    
     <img width="600" height="350" alt="webRTC_2" src="https://github.com/user-attachments/assets/d5e80fb2-f2b4-42a2-9612-4007b6062a06" />
    
-6. En algunas ocasiones la información que contiene la oferta y la aceptación no es suficiente para establecer el flujo de emisor a receptor. En esos caso es necesario el apoyo de un servidor STUN que proporciona a emisor y receptor información sobre cómo pueden ser accedidos desde internet (a través de qué IP pública).
-7.  Esa información, que se denominan candidatos (puede haber varios caminos de acceso para cada dispositivo), se incluye en ofertas y aceptaciones. Permite, ahora sí, establecer el flujo UDP entre emisor y receptor.
+7. En algunas ocasiones la información que contiene la oferta y la aceptación no es suficiente para establecer el flujo de emisor a receptor. En esos caso es necesario el apoyo de un servidor STUN que proporciona a emisor y receptor información sobre cómo pueden ser accedidos desde internet (a través de qué IP pública).
+8.  Esa información, que se denominan candidatos (puede haber varios caminos de acceso para cada dispositivo), se incluye en ofertas y aceptaciones. Permite, ahora sí, establecer el flujo UDP entre emisor y receptor.
+<br>
+<br>  
 
  <img width="600" height="350" alt="webRTC_3" src="https://github.com/user-attachments/assets/8c085dbf-bbc4-42d1-8849-98843ac35cb8" />     
 
