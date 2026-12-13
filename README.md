@@ -92,12 +92,19 @@ Características:
 5. El portátil también puede tener ejecutándose Mission Planner, siempre que tengamos en marcha MAVProxy (esos elementos no aparecen en el esquema).
 6. Un ejemplo de aplicación sería controlar el dron desde un despacho alejado del droneLab. El usuario está viendo en su ordenador de sobremesa el stream de video de la cámara del dron  y en cuanto vea algo extraño hace aterrizar al dron pulsando un botón o haciendo un gesto con las manos delante de la cámara conectada al ordenador. Naturalmente, alguien está en el DroneLab preparado para tomar el control con la emisora o para aterrizar mediante Mission Planner, en caso de emergencia.
 
-<img width="600" height="400" alt="global_produccion" src="https://github.com/user-attachments/assets/65ffdbc3-05f8-45b5-bc3b-30aa5cc1aa50" />   
+<img width="600" height="350" alt="global_produccion" src="https://github.com/user-attachments/assets/65ffdbc3-05f8-45b5-bc3b-30aa5cc1aa50" />   
   
 
    
-Escenario global en simulación
-Camera service, Autopilot service y SITL se ejecutan en el portátil, conectado a internet. La comunicación con la estación de tierra del ordenador de sobre mesa, también conectada a internet, se realiza usando cualquiera de los protocolos disponibles.
+## Escenario global en simulación    
+
+Caaracterísticas:   
+
+ 
+1. Camera service, Autopilot service y SITL se ejecutan en el portátil, conectado a internet.
+2. La comunicación con la estación de tierra del ordenador de sobre mesa, también conectada a internet, se realiza usando cualquiera de los protocolos disponibles.
+
+<img width="600" height="350" alt="global_simulation" src="https://github.com/user-attachments/assets/59353184-b7f4-49b6-80ff-76c3014dd14d" />    
 
 ## Escenario global con computación a bordo en producción     
 
@@ -105,27 +112,53 @@ Características:
 
 1. La RPi, el portátil y el ordenador de sobremesa están conectados a internet.
 2. La estación de tierra del ordenador de sobremesa puede controlar directamente el dron enviando comandos al Autopilot service. Además recibe directamente a través de internet el stream de vídeo de la cámara de la RPi. También recibe por internet el stream de video de la cámara del dron, que le envía la estación de tierra que se ejecuta en el portátil.
-
-<img width="600" height="400" alt="global_simulation" src="https://github.com/user-attachments/assets/59353184-b7f4-49b6-80ff-76c3014dd14d" />    
+ 
+<img width="600" height="350" alt="global_onboard_produccion" src="https://github.com/user-attachments/assets/f07f721e-2f32-468d-aa99-bc7c6c553c3e" />     
  
 
-Escenario global con computación a bordo en simulación
-Pregunta #2: ¿Cuál sería el esquema?
 
-Escenario global con web app en producción
-Tenemos un servidor web con IP pública conectado a internet.
-Cualquier dispositivo móvil con un navegador y conectado a internet puede conectarse a la página web en la que recibe el stream de video del dron.
-La página web tiene botones para enviar órdenes al dron, a través del Autopilot service.
-La web app debe usar HTTPS en el caso de que queramos controlar el dron usando datos de los sensores del móvil (por ejemplo, el micrófono, la cámara del móvil o su localización).
-Escenario global con web app en simulación
-En realidad en este escenario no se necesita internet.
-El servidor web se ejecuta en el portátil
-El dispositivo móvil debe estar conectado a la misma LAN que el portátil para que el navegador pueda conectarse a la IP del portátil dentro de la LAN
-Escenario global con web app y computación abordo, en producción y simulación
-Pregunta #3: ¿Cuáles serían los esquemas?
-Pregunta #4: ¿Cuál sería un ejemplo de aplicación interesante?
 
-Protocolos
+## Escenario global con computación a bordo en simulación     
+
+**Pregunta #2:** ¿Cuál sería el esquema?     
+
+
+   
+
+## Escenario global con web app en producción     
+
+Características:     
+ 
+1. Tenemos un servidor web con IP pública conectado a internet.
+2. Cualquier dispositivo móvil con un navegador y conectado a internet puede conectarse a la página web en la que recibe el stream de video del dron.
+3. La página web tiene botones para enviar órdenes al dron, a través del Autopilot service.
+4. La web app debe usar HTTPS en el caso de que queramos controlar el dron usando datos de los sensores del móvil (por ejemplo, el micrófono, la cámara del móvil o su localización).
+
+<img width="600" height="350" alt="global_webapp_produccion" src="https://github.com/user-attachments/assets/ea4b0611-7b8e-418d-a1cc-39feceb681ee" />     
+
+
+## Escenario global con web app en simulación     
+
+Características:    
+ 
+1. En realidad en este escenario no se necesita internet.
+2. El servidor web se ejecuta en el portátil.
+3. El dispositivo móvil debe estar conectado a la misma LAN que el portátil para que el navegador pueda conectarse a la IP del portátil dentro de la LAN.
+
+<img width="600" height="350" alt="global_webapp_simulacion" src="https://github.com/user-attachments/assets/0c445175-2170-4e63-8cc0-45b36d5e515f" />     
+ 
+
+
+   
+## Escenario global con web app y computación abordo, en producción y simulación     
+
+   
+**Pregunta #3**: ¿Cuáles serían los esquemas?     
+   
+**Pregunta #4**: ¿Cuál sería un ejemplo de aplicación interesante?    
+  
+
+## Protocolos
 El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
 Cuando pulsa botones se generan peticiones POST que pueden llevar información (por ejemplo, la altura del despegue).
 Las peticiones las recibe el servidor web, que las envía al Autopilot service por MQTT, que usa el mecanismo de publicación-subscripción.
