@@ -17,17 +17,22 @@ Para cada escenario, además de una breve descripción, se aporta un esquema gr�
 <img width="600" height="350" alt="simbolos" src="https://github.com/user-attachments/assets/2e389e7b-4bd1-4186-98ec-9e703ef060f0" />    
 
 
-## Escenario local en producción
-No hay internet
-El dron se controla con la emisora de radio
-El dron también puede controlarse desde el portátil, mediante la radio de telemetría
-El dron tiene una cámara que envía el stream de video a través del enlace de vídeo. El receptor está conectado por USB al portátil
-En el portátil se ejecuta Mission Planner y nuestras estaciones de tierra propias (no necesariamente las dos simultáneamente)
-Nuestra estación de tierra en Python usa la librería DronLink
-Nuestra estación de tierra en C# usa la librería csDronLink
-Cualquiera de las dos estaciones de tierra puede recibir el stream de video de dron y también el stream de video de la cámara integrada en el portátil
-MAVProxy permite a Mission Planner y a nuestras estaciones de tierra enviar comandos y recibir datos del dron a través de la radio de telemetría.
-Un ejemplo de aplicación para ese escenario sería hacer volar el dron con la emisora sobre objetos de colores y cuando la estación de tierra detecta en el stream de video un objeto de un color determinado envía la orden de aterrizar a través del enlace de telemetría. El dron también puede aterrizarse pulsando un botón en cualquiera de las dos estaciones de tierra o incluso desde Mission Planner.
+## Escenario local en producción     
+
+Las características de este escenario son:
+1. No hay internet.
+2. El dron se controla con la emisora de radio.
+3. El dron también puede controlarse desde el portátil, mediante la radio de telemetría.
+4. El dron tiene una cámara que envía el stream de video a través del enlace de vídeo. El receptor está conectado por USB al portátil.
+5. En el portátil se ejecuta Mission Planner y nuestras estaciones de tierra propias (no necesariamente las dos simultáneamente).
+6. Nuestra estación de tierra en Python usa la librería DronLink.
+7. Nuestra estación de tierra en C# usa la librería csDronLink.
+8. Cualquiera de las dos estaciones de tierra puede recibir el stream de video de dron y también el stream de video de la cámara integrada en el portátil.
+9. MAVProxy permite a Mission Planner y a nuestras estaciones de tierra enviar comandos y recibir datos del dron a través de la radio de telemetría.
+10. Un ejemplo de aplicación para ese escenario sería hacer volar el dron con la emisora sobre objetos de colores y cuando la estación de tierra detecta en el stream de video un objeto de un color determinado envía la orden de aterrizar a través del enlace de telemetría. El dron también puede aterrizarse pulsando un botón en cualquiera de las dos estaciones de tierra o incluso desde Mission Planner.
+
+  <img width="600" height="350" alt="local_produccion" src="https://github.com/user-attachments/assets/5f6e6ce7-5832-4f53-89fc-4f2fe02430c9" />
+
 
 Escenario local en simulación
 En el portátil tenemos ejecutándose el SITL, que admite hasta tres aplicaciones conectadas simultáneamente (Mission Planner y nuestras dos estaciones de tierra).
