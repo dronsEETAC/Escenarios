@@ -39,7 +39,8 @@ Las características de este escenario son:
   <img width="600" height="350" alt="local_produccion" src="https://github.com/user-attachments/assets/5f6e6ce7-5832-4f53-89fc-4f2fe02430c9" />   
 
    
-
+<br>
+<br>
 
 ## Escenario local en simulación    
 Caracterísiticas:   
@@ -49,7 +50,8 @@ Caracterísiticas:
 3. La cámara del dron se simula mediante una webcam extra conectada al portátil por USB.    
 <img width="600" height="350" alt="local_simulation" src="https://github.com/user-attachments/assets/e80b56b0-22d6-415e-8904-cae9579136b0" />
  
-
+<br>
+<br>
 
 ## Escenario local con computación a bordo en producción    
 Características:   
@@ -65,7 +67,8 @@ Características:
 
 <img width="600" height="350" alt="local_onboard_produccion" src="https://github.com/user-attachments/assets/a1de50b5-272a-452c-ba1d-bdf1657e18b9" />
 
-
+<br>
+<br>
            
 
 ## Escenario local con computación a bordo en simulación    
@@ -81,7 +84,8 @@ Características:
 <img width="600" height="400" alt="local_onboard_simulacion" src="https://github.com/user-attachments/assets/9f81c470-b86f-4d75-81d9-6d19d58865d2" />     
 
 **Pregunta #1**: ¿Qué falta en el dibujo para que la simulación sea correcta y completa?    
-
+<br>
+<br>
 
 ## Escenario global en producción    
 
@@ -96,7 +100,8 @@ Características:
 
 <img width="600" height="350" alt="global_produccion" src="https://github.com/user-attachments/assets/65ffdbc3-05f8-45b5-bc3b-30aa5cc1aa50" />   
   
-
+<br>
+<br>
    
 ## Escenario global en simulación    
 
@@ -108,6 +113,9 @@ Caaracterísticas:
 
 <img width="600" height="350" alt="global_simulation" src="https://github.com/user-attachments/assets/59353184-b7f4-49b6-80ff-76c3014dd14d" />    
 
+<br>
+<br>
+
 ## Escenario global con computación a bordo en producción     
 
 Características:   
@@ -118,13 +126,15 @@ Características:
 <img width="600" height="350" alt="global_onboard_produccion" src="https://github.com/user-attachments/assets/f07f721e-2f32-468d-aa99-bc7c6c553c3e" />     
  
 
-
+<br>
+<br>
 
 ## Escenario global con computación a bordo en simulación     
 
 **Pregunta #2:** ¿Cuál sería el esquema?     
 
-
+<br>
+<br>
    
 
 ## Escenario global con web app en producción     
@@ -137,7 +147,8 @@ Características:
 4. La web app debe usar HTTPS en el caso de que queramos controlar el dron usando datos de los sensores del móvil (por ejemplo, el micrófono, la cámara del móvil o su localización).
 
 <img width="600" height="350" alt="global_webapp_produccion" src="https://github.com/user-attachments/assets/ea4b0611-7b8e-418d-a1cc-39feceb681ee" />     
-
+<br>
+<br>
 
 ## Escenario global con web app en simulación     
 
@@ -149,7 +160,8 @@ Características:
 
 <img width="600" height="350" alt="global_webapp_simulacion" src="https://github.com/user-attachments/assets/0c445175-2170-4e63-8cc0-45b36d5e515f" />     
  
-
+<br>
+<br>
 
    
 ## Escenario global con web app y computación abordo, en producción y simulación     
@@ -158,7 +170,8 @@ Características:
 **Pregunta #3**: ¿Cuáles serían los esquemas?     
    
 **Pregunta #4**: ¿Cuál sería un ejemplo de aplicación interesante?    
-  
+<br>
+<br> 
 
 ## Protocolos   
 
@@ -168,7 +181,8 @@ Veamos ahora el rol de diferentes protocolos de comunicación.
 
 <img width="600" height="350" alt="HTTP_MQTT_1" src="https://github.com/user-attachments/assets/5f05d731-1a0f-4f5e-872f-1e04e7f0e99e" />     
 
-  
+<br>
+<br>  
  
 
 1. El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
@@ -177,12 +191,16 @@ Veamos ahora el rol de diferentes protocolos de comunicación.
 4. MQTT requiere de la intermediación de un bróker, que gestiona las suscripciones y las publicaciones. Existen brokers públicos y gratuitos.
 
    <img width="600" height="350" alt="HTTP_MQTT_2" src="https://github.com/user-attachments/assets/b97e7f97-a488-44d9-ac9a-b7cd704ea49e" />
-   
+<br>
+<br>   
 
 5. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.   
   <img width="600" height="350" alt="HTTP_MQTT_3" src="https://github.com/user-attachments/assets/281583de-dee5-4bc0-bad9-74847981edac" />
 
 6. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
+
+<br>
+<br>
 
 ### Websockets     
 
@@ -191,6 +209,9 @@ Veamos ahora el rol de diferentes protocolos de comunicación.
 
 1. Las peticiones del cliente web al Autopilot service pueden enviarse mediante websocket, a través del servidor web. 
 2. Tanto el cliente web como el Autopilot service se conectan al websocket que ofrece el servidor web, que simplemente reencamina de un lado al otro los mensajes que recibe. De esta manera se evita la necesidad de un bróker y además se consigue más rapidez, porque se evita la sobrecarga debida a la gestión de suscripciones y publicaciones.  
+
+<br>
+<br>
 
 ### WebRTC    
 
@@ -213,6 +234,9 @@ En el caso particular de la transmisión de vídeo un protocolo más adecuado es
 
 8.  En el caso de que emisor o receptor estén en redes con altos niveles de seguridad, es posible que ni siquiera la ayuda del servidor STUN sea suficiente para establecer el flujo UDP.
 9.  En esos casos es necesario la intermediación de un servidor TURN, que también envía candidatos tanto al emisor como al receptor pero ahora para que el flujo UDP se encamine a través del propio servidor TURN, a costa, naturalmente, de un mayor retardo en la transmisión.
+
+<br>
+<br>
 
 ## El reto    
 
