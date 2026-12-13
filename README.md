@@ -158,23 +158,38 @@ Características:
 **Pregunta #4**: ¿Cuál sería un ejemplo de aplicación interesante?    
   
 
-## Protocolos     
+## Protocolos   
 
- <img width="8192" height="2558" alt="HTTP_MQTT" src="https://github.com/user-attachments/assets/cc4be1d0-0823-4bf2-b9a9-bbe57b6372df" />     
+Veamos ahora el rol de diferentes protocolos de comunicación.
+
+### HTTP y MQTT    
+
+ <img width="8192" height="2000" alt="HTTP_MQTT" src="https://github.com/user-attachments/assets/cc4be1d0-0823-4bf2-b9a9-bbe57b6372df" />     
  
+
+1. El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
+2. Cuando pulsa botones se generan peticiones POST que pueden llevar información (por ejemplo, la altura del despegue).
+3. Las peticiones las recibe el servidor web, que las envía al Autopilot service por MQTT, que usa el mecanismo de publicación-subscripción.
+4. MQTT requiere de la intermediación de un bróker, que gestiona las suscripciones y las publicaciones. Existen brokers públicos y gratuitos.
+5. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.
+6. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
+
+### Websockets     
+
+ <img width="600" height="350" alt="websockets" src="https://github.com/user-attachments/assets/3ef838ff-8ef4-4731-b0ec-dae7caab6c92" />   
  
-El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
-Cuando pulsa botones se generan peticiones POST que pueden llevar información (por ejemplo, la altura del despegue).
-Las peticiones las recibe el servidor web, que las envía al Autopilot service por MQTT, que usa el mecanismo de publicación-subscripción.
-MQTT requiere de la intermediación de un bróker, que gestiona las suscripciones y las publicaciones. Existen brokers públicos y gratuitos.
-El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.
-El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).
-Las peticiones del cliente web al Autopilot service pueden enviarse mediante websocket, a través del servidor web. Tanto el cliente web como el Autopilot service se conectan al websocket que ofrece el servidor web, que simplemente reencamina de un lado al otro los mensajes que recibe. De esta manera se evita la necesidad de un bróker y además se consigue más rapidez, porque se evita la sobrecarga debida a la gestión de suscripciones y publicaciones.  Tanto el cliente web.
+
+1. Las peticiones del cliente web al Autopilot service pueden enviarse mediante websocket, a través del servidor web. 
+2. Tanto el cliente web como el Autopilot service se conectan al websocket que ofrece el servidor web, que simplemente reencamina de un lado al otro los mensajes que recibe. De esta manera se evita la necesidad de un bróker y además se consigue más rapidez, porque se evita la sobrecarga debida a la gestión de suscripciones y publicaciones.  
+
+### WebRTC
 En el caso particular de la transmisión de vídeo un protocolo más adecuado es WebRTC, porque envía el stream de vídeo por UDP y no por TCP, tal y como ocurre en el caso de MQTT o Websockets. El protocolo TCP incurre en sobrecargas de trabajo debido a los mecanismos de control de flujo que implemente para garantizar que no se pierden datos durante la transmisión, cosa que es imprescindible si lo que se envían son comandos al dron, por ejemplo. El protocolo UDP es más ligero porque no incurre en esa sobrecarga, a costa de aceptar la pérdida de algunos datos. Cuando se transmite el stream de vídeo no es crítico perder algún frame de vez en cuando. Lo importante es que la transmisión sea fluida y sin retardos. 
 La comunicación se inicia con un proceso de señalización en el que el emisor y el receptor se intercambian información sobre su localización en internet. El emisor envía una oferta y el receptor la acepta. Ese intercambio se realiza por websockets a través del servidor web. La oferta y la aceptación contiene información sobre la localización de emisor y receptor en internet, de manera que con esa información es posible organizar ya el flujo UDP directo de uno a otro.
 En otros escenarios en los que no hay servidor web sería necesario un servidor de señalización que haría simplemente de puente para reencaminar los mensajes de un lado al otro. En el caso particular en el que emisor y receptor pertenecen a la misma LAN no es necesario el servidor de señalización porque cada uno es accesible directamente por el otro dentro de esa LAN y puede crearse un websocket que los comunique directamente para el intercambio de ofertas y aceptaciones.
 En algunas ocasiones la información que contiene la oferta y la aceptación no es suficiente para establecer el flujo de emisor a receptor. En esos caso es necesario el apoyo de un servidor STUN que proporciona a emisor y receptor información sobre cómo pueden ser accedidos desde internet (a través de qué IP pública). Esa información, que se denominan candidatos (puede haber varios caminos de acceso para cada dispositivo), se incluye en ofertas y aceptaciones. Permite, ahora sí, establecer el flujo UDP entre emisor y receptor.
 En el caso de que emisor o receptor estén en redes con altos niveles de seguridad, es posible que ni siquiera la ayuda del servidor STUN sea suficiente para establecer el flujo UDP. En esos casos es necesario la intermediación de un servidor TURN, que también envía candidatos tanto al emisor como al receptor pero ahora para que el flujo UDP se encamine a través del propio servidor TURN, a costa, naturalmente, de un mayor retardo en la transmisión.
+
+## El reto
 La imagen muestra la configuración de un escenario que incorpora muchos de los elementos presentados y que puede ponerse en funcionamiento en el droneLab. Los tres portátiles están conectados a internet a través de la Wifi del droneLab. En el portátil 1 tenemos en marcha MAVProxy que nos permite controlar en dron de forma directa desde la estación de tierra local (en Python), desde Mission Planner o desde el Autopilot service, que recibirá peticiones desde estaciones externas, a través de internet. En ese portátil también está el Camera service que recibe el stream de vídeo del dron. En el portátil 2 tenemos una segunda estación de tierra en Python, pero que actúa de forma global, enviando las órdenes a través de internet. En ese portátil también tenemos el servidor web (que puede actuar también de servidor de señalización). 
 En el portátil 3 tenemos una tercera estación de tierra, en C#, que también actúa de forma global.
 El usuario puede conectarse a la webapp (conociendo la IP del portátil 2) para recibir el stream de vídeo del dron y para enviar comandos pulsando botones o con su voz (en cuyo caso el servidor web debe usar HTTPs).
