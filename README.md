@@ -229,7 +229,8 @@ En el caso particular de la transmisión de vídeo un protocolo más adecuado es
 <br>
 <br>  
    
-    <img width="600" height="350" alt="webRTC_2" src="https://github.com/user-attachments/assets/d5e80fb2-f2b4-42a2-9612-4007b6062a06" />
+<img width="600" height="350" alt="webRTC_2" src="https://github.com/user-attachments/assets/44da2efb-84eb-4f1a-a85a-c5162abff91e" />     
+
    
 6. En algunas ocasiones la información que contiene la oferta y la aceptación no es suficiente para establecer el flujo de emisor a receptor. En esos caso es necesario el apoyo de un servidor STUN que proporciona a emisor y receptor información sobre cómo pueden ser accedidos desde internet (a través de qué IP pública).
 7.  Esa información, que se denominan candidatos (puede haber varios caminos de acceso para cada dispositivo), se incluye en ofertas y aceptaciones. Permite, ahora sí, establecer el flujo UDP entre emisor y receptor.
