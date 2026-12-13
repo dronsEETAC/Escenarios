@@ -13,7 +13,8 @@ En el repositorio también se hace una breve descripción del rol que juegan dif
 ## Símbolos   
 
 Para cada escenario, además de una breve descripción, se aporta un esquema gráfico que pretende ser suficientemente clarificador. En los diferentes esquemas se utilizan los símbolos gráficos que se recopilan en la imagen siguiente:
-<img width="4351" height="2678" alt="simbolos" src="https://github.com/user-attachments/assets/05bf1226-b312-4b62-a640-d685e5e88826" />
+<img width="2000" height="1000" alt="simbolos" src="https://github.com/user-attachments/assets/2e389e7b-4bd1-4186-98ec-9e703ef060f0" />
+
 
 
   
