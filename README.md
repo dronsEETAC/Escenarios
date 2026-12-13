@@ -3,13 +3,18 @@
 
 En este repositorio se describen diferentes escenarios para el desarrollo de aplicaciones de drones que puedan demostrarse en el DroneLab.    
 
-Los escenarios toman en consideración diferentes situaciones. Por ejemplo, hay escenarios adecuados para el caso de ausencia de conexión a internet o para el caso de que el dron tenga un computador abordo.
-Los escenarios en modo producción están pensados para aplicaciones que trabajen con el dron real, en el DroneLab. Cada escenario en producción tiene una versión en modo simulación, que permite desarrollar y poner a punto la aplicación antes de ponerla en marcha en producción.
-En el repositorio también se hace una breve descripción del rol que juegan diferentes protocolos para la comunicación entre los actores implicados en los escenarios.    
+Los escenarios toman en consideración diferentes situaciones. Por ejemplo, hay escenarios adecuados para el caso de ausencia de conexión a internet o 
+para el caso de que el dron tenga un computador abordo.    
+
+Los escenarios en modo producción están pensados para aplicaciones que trabajen con el dron real, en el DroneLab. Cada escenario en producción tiene una versión en modo simulación, que permite desarrollar y poner a punto la aplicación antes de ponerla en marcha en producción.     
+ 
+En el repositorio también se hace una breve descripción del rol que juegan diferentes protocolos para la comunicación entre los actores implicados en los escenarios. 
 
 ## Símbolos   
 
 Para cada escenario, además de una breve descripción, se aporta un esquema gráfico que pretende ser suficientemente clarificador. En los diferentes esquemas se utilizan los símbolos gráficos que se recopilan en la imagen siguiente:
+<img width="4351" height="2678" alt="simbolos" src="https://github.com/user-attachments/assets/05bf1226-b312-4b62-a640-d685e5e88826" />
+
 
   
 ## Escenario local en producción
