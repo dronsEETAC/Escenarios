@@ -63,7 +63,8 @@ Características:
 
 <img width="600" height="350" alt="local_onboard_produccion" src="https://github.com/user-attachments/assets/a1de50b5-272a-452c-ba1d-bdf1657e18b9" />
 
-    
+
+           
 
 ## Escenario local con computación a bordo en simulación    
 
@@ -75,7 +76,7 @@ Características:
 
 
 
-<img width="600" height="350" alt="local_onboard_simulacion" src="https://github.com/user-attachments/assets/9f81c470-b86f-4d75-81d9-6d19d58865d2" />     
+<img width="600" height="400" alt="local_onboard_simulacion" src="https://github.com/user-attachments/assets/9f81c470-b86f-4d75-81d9-6d19d58865d2" />     
 
 **Pregunta #1**: ¿Qué falta en el dibujo para que la simulación sea correcta y completa?    
 
