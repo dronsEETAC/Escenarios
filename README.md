@@ -8,7 +8,9 @@ para el caso de que el dron tenga un computador abordo.
 
 Los escenarios en modo producción están pensados para aplicaciones que trabajen con el dron real, en el DroneLab. Cada escenario en producción tiene una versión en modo simulación, que permite desarrollar y poner a punto la aplicación antes de ponerla en marcha en producción.     
  
-En el repositorio también se hace una breve descripción del rol que juegan diferentes protocolos para la comunicación entre los actores implicados en los escenarios. 
+En el repositorio también se hace una breve descripción del rol que juegan diferentes protocolos para la comunicación entre los actores implicados en los escenarios.   
+En varios puntos del reposotorio se formulan preguntas a modo de ejercicios.    
+
 
 ## Símbolos   
 
@@ -31,27 +33,54 @@ Las características de este escenario son:
 9. MAVProxy permite a Mission Planner y a nuestras estaciones de tierra enviar comandos y recibir datos del dron a través de la radio de telemetría.
 10. Un ejemplo de aplicación para ese escenario sería hacer volar el dron con la emisora sobre objetos de colores y cuando la estación de tierra detecta en el stream de video un objeto de un color determinado envía la orden de aterrizar a través del enlace de telemetría. El dron también puede aterrizarse pulsando un botón en cualquiera de las dos estaciones de tierra o incluso desde Mission Planner.
 
-  <img width="600" height="350" alt="local_produccion" src="https://github.com/user-attachments/assets/5f6e6ce7-5832-4f53-89fc-4f2fe02430c9" />
+  <img width="600" height="350" alt="local_produccion" src="https://github.com/user-attachments/assets/5f6e6ce7-5832-4f53-89fc-4f2fe02430c9" />   
+
+   
 
 
-Escenario local en simulación
-En el portátil tenemos ejecutándose el SITL, que admite hasta tres aplicaciones conectadas simultáneamente (Mission Planner y nuestras dos estaciones de tierra).
-La emisora de radio se simula mediante un Joystick. Las librerías DronLink y csDronLink tienen funciones que permiten enviar al dron valores de (Throttle, Yaw, Pitch y Roll) exactamente igual que enviaría la emisora de radio. Esos valores serían obtenidos por la estación de tierra leyendo los datos del Joystick, que está conectado por USB al portátil.
-La cámara del dron se simula mediante una webcam extra conectada al portátil por USB.
-Escenario local con computación a bordo en producción
-El dron tiene conectada a bordo una Raspberry Pi (RPi) con una cámara
-La RPi tiene un Access point WIFI al que puede conectarse el portátil
-El módulo Camera service captura el stream de video de la cámara
-El módulo Autopilot service usa DronLink para enviar ordenes al dron y recibir datos de telemetría
-La comunicación entre la estación de tierra (en Python o en C#) y los módulos abordo (Camera service y Autopilot service) puede hacerse utilizando una variedad de protocolos. Todos ellos necesitan algún módulo de soporte que no se muestra en la figura por simplicidad, pero que se describen más adelante.
-Ahora el dron puede controlarse con la emisora, desde Mission Planner o la estación de tierra a través del enlace de telemetría o desde la estación de tierra a través del Access point con la intermediación del Autopilot service.
-La estación de tierra puede recibir hasta 3 streams de video: el de la cámara del portátil, el de la cámara del dron y el de la cámara de la RPi.
-Un ejemplo de aplicación sería volar el dron con la cámara de la RPi dirigida hacia el suelo y con la cámara del dron dirigida al frente.  En cuanto el Camera service detecte un objeto de color rojo en el stream de video de la cámara de la RPi indica al Autopilot Service que hay que aterrizar inmediatamente, sin que tenga que intervenir la estación de tierra. Si el objeto de color rojo lo detecta la estación de tierra en el stream de vídeo que llega de la cámara del dron, envía un comando de aterrizaje a través del enlace de telemetría. La estación de tierra también envía ese comando de aterrizaje si detecta una mano haciendo el signo de OK en el stream de video que viene de la webcam del portátil.
-Escenario local con computación a bordo en producción
-Todos los módulos (incluidos el Camera service y el Autopilot service) se ejecutan ahora en el portátil.
-El protocolo de comunicación entre módulos que se use se ejecuta en modo “localhost”.
-La cámara de la RPi se simula mediante una segunda webcam externa, conectada por USB.
-Pregunta #1: ¿Qué falta en el dibujo para que la simulación sea correcta y completa?
+## Escenario local en simulación    
+Caracterísiticas:   
+
+1. En el portátil tenemos ejecutándose el SITL, que admite hasta tres aplicaciones conectadas simultáneamente (Mission Planner y nuestras dos estaciones de tierra).
+2. La emisora de radio se simula mediante un Joystick. Las librerías DronLink y csDronLink tienen funciones que permiten enviar al dron valores de (Throttle, Yaw, Pitch y Roll) exactamente igual que enviaría la emisora de radio. Esos valores serían obtenidos por la estación de tierra leyendo los datos del Joystick, que está conectado por USB al portátil.
+3. La cámara del dron se simula mediante una webcam extra conectada al portátil por USB.    
+<img width="600" height="350" alt="local_simulation" src="https://github.com/user-attachments/assets/e80b56b0-22d6-415e-8904-cae9579136b0" />
+ 
+
+
+## Escenario local con computación a bordo en producción    
+Características:   
+
+1. El dron tiene conectada a bordo una Raspberry Pi (RPi) con una cámara.
+2. La RPi tiene un Access point WIFI al que puede conectarse el portátil.
+3. El módulo Camera service captura el stream de video de la cámara.
+4. El módulo Autopilot service usa DronLink para enviar ordenes al dron y recibir datos de telemetría.
+5. La comunicación entre la estación de tierra (en Python o en C#) y los módulos abordo (Camera service y Autopilot service) puede hacerse utilizando una variedad de protocolos. Todos ellos necesitan algún módulo de soporte que no se muestra en la figura por simplicidad, pero que se describen más adelante.
+6. Ahora el dron puede controlarse con la emisora, desde Mission Planner o la estación de tierra a través del enlace de telemetría o desde la estación de tierra a través del Access point con la intermediación del Autopilot service.
+7. La estación de tierra puede recibir hasta 3 streams de video: el de la cámara del portátil, el de la cámara del dron y el de la cámara de la RPi.
+8. Un ejemplo de aplicación sería volar el dron con la cámara de la RPi dirigida hacia el suelo y con la cámara del dron dirigida al frente.  En cuanto el Camera service detecte un objeto de color rojo en el stream de video de la cámara de la RPi indica al Autopilot Service que hay que aterrizar inmediatamente, sin que tenga que intervenir la estación de tierra. Si el objeto de color rojo lo detecta la estación de tierra en el stream de vídeo que llega de la cámara del dron, envía un comando de aterrizaje a través del enlace de telemetría. La estación de tierra también envía ese comando de aterrizaje si detecta una mano haciendo el signo de OK en el stream de video que viene de la webcam del portátil.
+
+<img width="600" height="350" alt="local_onboard_produccion" src="https://github.com/user-attachments/assets/a1de50b5-272a-452c-ba1d-bdf1657e18b9" />
+
+    
+
+## Escenario local con computación a bordo en simulación    
+
+Características:    
+
+1. Todos los módulos (incluidos el Camera service y el Autopilot service) se ejecutan ahora en el portátil.
+2. El protocolo de comunicación entre módulos que se use se ejecuta en modo “localhost”.
+3. La cámara de la RPi se simula mediante una segunda webcam externa, conectada por USB.
+
+
+
+<img width="600" height="350" alt="local_onboard_simulacion" src="https://github.com/user-attachments/assets/9f81c470-b86f-4d75-81d9-6d19d58865d2" />     
+
+**Pregunta #1**: ¿Qué falta en el dibujo para que la simulación sea correcta y completa?    
+
+
+
+
 
 Escenario global en producción
 Hay conexión a internet
