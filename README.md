@@ -158,7 +158,11 @@ Características:
 **Pregunta #4**: ¿Cuál sería un ejemplo de aplicación interesante?    
   
 
-## Protocolos
+## Protocolos     
+
+ <img width="8192" height="2558" alt="HTTP_MQTT" src="https://github.com/user-attachments/assets/cc4be1d0-0823-4bf2-b9a9-bbe57b6372df" />     
+ 
+ 
 El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
 Cuando pulsa botones se generan peticiones POST que pueden llevar información (por ejemplo, la altura del despegue).
 Las peticiones las recibe el servidor web, que las envía al Autopilot service por MQTT, que usa el mecanismo de publicación-subscripción.
