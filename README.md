@@ -9,6 +9,7 @@ para el caso de que el dron tenga un computador abordo.
 Los escenarios en modo producción están pensados para aplicaciones que trabajen con el dron real, en el DroneLab. Cada escenario en producción tiene una versión en modo simulación, que permite desarrollar y poner a punto la aplicación antes de ponerla en marcha en producción.     
  
 En el repositorio también se hace una breve descripción del rol que juegan diferentes protocolos para la comunicación entre los actores implicados en los escenarios.   
+
 En varios puntos del reposotorio se formulan preguntas a modo de ejercicios.    
 
 
