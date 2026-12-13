@@ -81,23 +81,34 @@ Características:
 **Pregunta #1**: ¿Qué falta en el dibujo para que la simulación sea correcta y completa?    
 
 
+## Escenario global en producción    
 
+Características:    
+ 
+1. Hay conexión a internet.
+2. En el portátil se ejecuta el Camera service que ahora se encarga de recibir el stream de video de la cámara del dron y distribuirlo por internet (usando alguno de los protocolos previstos). 
+3. En el portátil también se ejecuta el Autopilot service que recibe órdenes a través de internet y las envía al dron por el enlace de telemetría. También recibe los datos de telemetría y los envía por internet.
+4. En un ordenador de sobremesa conectado a internet y que puede estar lejos del DroneLab se ejecuta la estación de tierra que recibe por internet el stream de video y los datos de telemetría y envía por internet las órdenes que indique el usuario. El ordenador puede tener su propia cámara web.
+5. El portátil también puede tener ejecutándose Mission Planner, siempre que tengamos en marcha MAVProxy (esos elementos no aparecen en el esquema).
+6. Un ejemplo de aplicación sería controlar el dron desde un despacho alejado del droneLab. El usuario está viendo en su ordenador de sobremesa el stream de video de la cámara del dron  y en cuanto vea algo extraño hace aterrizar al dron pulsando un botón o haciendo un gesto con las manos delante de la cámara conectada al ordenador. Naturalmente, alguien está en el DroneLab preparado para tomar el control con la emisora o para aterrizar mediante Mission Planner, en caso de emergencia.
 
+<img width="600" height="400" alt="global_produccion" src="https://github.com/user-attachments/assets/65ffdbc3-05f8-45b5-bc3b-30aa5cc1aa50" />   
+  
 
-Escenario global en producción
-Hay conexión a internet
-En el portátil se ejecuta el Camera service que ahora se encarga de recibir el stream de video de la cámara del dron y distribuirlo por internet (usando alguno de los protocolos previstos)
-En el portátil también se ejecuta el Autopilot service que recibe órdenes a través de internet y las envía al dron por el enlace de telemetría. También recibe los datos de telemetría y los envía por internet.
-En un ordenador de sobremesa conectado a internet y que puede estar lejos del droneLab se ejecuta la estación de tierra que recibe por internet el stream de video y os datos de telemetría y envía por internet las órdenes que indique el usuario. El ordenador puede tener su propia cámara web.
-El portátil también puede tener ejecutándose Mission Planner, siempre que tengamos en marcha MAVProxy (esos elementos no aparecen en el esquema)
-Un ejemplo de aplicación sería controlar el dron desde un despacho alejado del droneLab. El usuario está viendo en su ordenador de sobremesa el stream de video de la cámara del dron  y en cuanto vea algo extraño hace aterrizar al dron pulsando un botón o haciendo un gesto con las manos delante de la cámara conectada al ordenador. Naturalmente, alguien está en el dronLab preparado para tomar el control con la emisora o para aterrizar mediante Mission Planner, en caso de emergencia
-
+   
 Escenario global en simulación
 Camera service, Autopilot service y SITL se ejecutan en el portátil, conectado a internet. La comunicación con la estación de tierra del ordenador de sobre mesa, también conectada a internet, se realiza usando cualquiera de los protocolos disponibles.
 
-Escenario global con computación a bordo en producción
-La RPi, el portátil y el ordenador de sobremesa están conectados a internet.
-La estación de tierra del ordenador de sobremesa puede controlar directamente el dron enviando comandos al Autopilot service. Además recibe directamente a través de internet el stream de vídeo de la cámara de la RPi. También recibe por internet el stream de video de la cámara del dron, que le envía la estación de tierra que se ejecuta en el portátil.
+## Escenario global con computación a bordo en producción     
+
+Características:   
+
+1. La RPi, el portátil y el ordenador de sobremesa están conectados a internet.
+2. La estación de tierra del ordenador de sobremesa puede controlar directamente el dron enviando comandos al Autopilot service. Además recibe directamente a través de internet el stream de vídeo de la cámara de la RPi. También recibe por internet el stream de video de la cámara del dron, que le envía la estación de tierra que se ejecuta en el portátil.
+
+<img width="600" height="400" alt="global_simulation" src="https://github.com/user-attachments/assets/59353184-b7f4-49b6-80ff-76c3014dd14d" />    
+ 
+
 Escenario global con computación a bordo en simulación
 Pregunta #2: ¿Cuál sería el esquema?
 
