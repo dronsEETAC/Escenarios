@@ -164,14 +164,22 @@ Veamos ahora el rol de diferentes protocolos de comunicación.
 
 ### HTTP y MQTT    
 
- <img width="8192" height="2000" alt="HTTP_MQTT" src="https://github.com/user-attachments/assets/cc4be1d0-0823-4bf2-b9a9-bbe57b6372df" />     
+<img width="600" height="350" alt="HTTP_MQTT_1" src="https://github.com/user-attachments/assets/5f05d731-1a0f-4f5e-872f-1e04e7f0e99e" />     
+
+  
  
 
 1. El cliente web se conecta al servidor web y hace un GET de HTTP para recibir la página web.
 2. Cuando pulsa botones se generan peticiones POST que pueden llevar información (por ejemplo, la altura del despegue).
 3. Las peticiones las recibe el servidor web, que las envía al Autopilot service por MQTT, que usa el mecanismo de publicación-subscripción.
 4. MQTT requiere de la intermediación de un bróker, que gestiona las suscripciones y las publicaciones. Existen brokers públicos y gratuitos.
-5. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.
+
+   <img width="600" height="350" alt="HTTP_MQTT_2" src="https://github.com/user-attachments/assets/b97e7f97-a488-44d9-ac9a-b7cd704ea49e" />
+   
+
+5. El servidor web se suscribe a los datos de telemetría, que publica el Autopilot service periódicamente. El cliente web tiene que pedirle esos datos al servidor web mediante peticiones web de tipo GET, también periódicamente.   
+  <img width="600" height="350" alt="HTTP_MQTT_3" src="https://github.com/user-attachments/assets/281583de-dee5-4bc0-bad9-74847981edac" />
+
 6. El cliente web puede hacer las publicaciones y las suscripciones en el bróker directamente, de manera que la información no pasa por el servidor web. Solo se usa HTTP para obtener la página web (index.html).    
 
 ### Websockets     
