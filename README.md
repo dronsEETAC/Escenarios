@@ -1,3 +1,4 @@
+<img width="3913" height="2449" alt="Imagen1" src="https://github.com/user-attachments/assets/844b1b5e-e6ff-4215-b1b4-d2d0de94b63b" />
 # Escenarios   
 ## Presentación     
 
@@ -249,7 +250,7 @@ En el caso particular de la transmisión de vídeo un protocolo más adecuado es
 
 La imagen muestra la configuración de un escenario que incorpora muchos de los elementos presentados y que puede ponerse en funcionamiento en el DroneLab.    
 
-<img width="3913" height="2478" alt="Imagen1" src="https://github.com/user-attachments/assets/020b8e02-3ace-4f50-8edc-a0b929460509" />
+<img width="3913" height="2449" alt="Imagen1" src="https://github.com/user-attachments/assets/bb7d9dc5-5c64-44c4-b532-ddda18b8ee12" />
 
 
 1. Los tres portátiles están conectados a internet a través de la Wifi del droneLab.
@@ -259,7 +260,7 @@ La imagen muestra la configuración de un escenario que incorpora muchos de los 
 5. En ese portátil también tenemos el servidor web (que puede actuar también de servidor de señalización).
 6. En el portátil 3 tenemos una tercera estación de tierra, en C#, que también actúa de forma global.
 7. El usuario puede conectarse a la webapp (conociendo la IP del portátil 2) para recibir el stream de vídeo del dron y para enviar comandos pulsando botones o con su voz (en cuyo caso el servidor web debe usar HTTPs).
-8. El sistema puede apoyarse en un bróker y un servidor TURN disponible en un servidor de campus, accesible a través de los responsables académicos.
+8. El sistema puede apoyarse en un bróker y un servidor TURN público y gratuito.
 
 
 
