@@ -249,8 +249,6 @@ En el caso particular de la transmisión de vídeo un protocolo más adecuado es
 
 La imagen muestra la configuración de un escenario que incorpora muchos de los elementos presentados y que puede ponerse en funcionamiento en el DroneLab.    
 
-<img width="1200" height="700" alt="reto" src="https://github.com/user-attachments/assets/4a438a95-25f0-4aa3-9a38-1f964bcaab8c" />.    
-
 <img width="3913" height="2478" alt="Imagen1" src="https://github.com/user-attachments/assets/020b8e02-3ace-4f50-8edc-a0b929460509" />
 
 
