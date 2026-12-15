@@ -251,6 +251,8 @@ La imagen muestra la configuración de un escenario que incorpora muchos de los 
 
 <img width="1200" height="700" alt="reto" src="https://github.com/user-attachments/assets/4a438a95-25f0-4aa3-9a38-1f964bcaab8c" />.    
 
+<img width="3913" height="2478" alt="Imagen1" src="https://github.com/user-attachments/assets/020b8e02-3ace-4f50-8edc-a0b929460509" />
+
 
 1. Los tres portátiles están conectados a internet a través de la Wifi del droneLab.
 2. En el portátil 1 tenemos en marcha MAVProxy que nos permite controlar en dron de forma directa desde la estación de tierra local (en Python), desde Mission Planner o desde el Autopilot service, que recibirá peticiones desde estaciones externas, a través de internet.
